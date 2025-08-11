@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Rakshu 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe6eb, #e6f0ff);
+    color: #444;
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color 0.6s, color 0.6s;
+  }
+  header {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    backdrop-filter: blur(8px);
+  }
+  header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.5rem;
+    color: #ff9aa2;
+    text-shadow: 1px 1px 2px rgba(255,182,193,0.4);
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    position: relative;
+  }
+  nav button {
+    background: #ffd1dc;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: background 0.4s, transform 0.3s, box-shadow 0.4s;
+  }
+  nav button::after {
+    content: "";
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transition: left 0.4s;
+  }
+  nav button:hover::after {
+    left: 0;
+  }
+  nav button:hover {
+    background: #ffb6c1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .ribbon {
+    position: absolute;
+    bottom: -4px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff9aa2, #ffb6c1);
+    border-radius: 2px;
+    transition: left 0.3s, width 0.3s;
+    z-index: 0;
+  }
+  .section {
+    display: none;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1rem;
+  }
+  .photo-card {
+    perspective: 1000px;
+    cursor: pointer;
+  }
+  .photo-inner {
+    position: relative;
+    height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s;
+  }
+  .photo-card:hover .photo-inner,
+  .photo-card.flip .photo-inner {
+    transform: rotateY(180deg);
+  }
+  .photo-front,
+  .photo-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+  .photo-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .photo-back {
+    background: linear-gradient(135deg, #ffe6eb, #e6f0ff);
+    color: #ff6f91;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    text-align: center;
+    transform: rotateY(180deg);
+  }
+  .timeline {
+    max-width: 700px;
+    margin: auto;
+    position: relative;
+    padding: 2rem 0;
+  }
+  .timeline::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    background: #ffb6c1;
+  }
+  .memory {
+    width: 50%;
+    position: relative;
+    padding: 1rem;
+  }
+  .memory.left {
+    left: 0;
+  }
+  .memory.right {
+    left: 50%;
+  }
+  .memory::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 4px solid #ffb6c1;
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .memory.left::after {
+    right: -10px;
+  }
+  .memory.right::after {
+    left: -10px;
+  }
+  .memory-content {
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    position: relative;
+  }
+  .floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatUp 10s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0); opacity:0; }
+    10% { opacity:1; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+  }
+  #countdown-lock {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(6px);
+    z-index: 10000;
+    font-family: 'Pacifico', cursive;
+    color: #ff6f91;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  #countdown-lock.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #countdown-lock h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  #countdown-lock p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+  }
+  #countdown-lock #countdown-timer {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    font-family: 'Poppins', sans-serif;
+    color: #ff406e;
+  }
+  #celebrate-btn {
+    background: linear-gradient(135deg, #ff9aa2, #ff6f91);
+    border: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 0.7rem 2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255,111,145,0.6);
+    display: block;
+    margin: 1.5rem auto;
+    font-family: 'Poppins', sans-serif;
+    transition: background-color 0.4s, transform 0.3s;
+  }
+  #celebrate-btn:hover {
+    background: linear-gradient(135deg, #ff729a, #ff3b5f);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255,59,95,0.8);
+  }
+  #celebrate-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  #celebrate-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255,105,133,0.5);
+  }
+  #celebrate-btn:active {
+    transform: scale(0.95);
+  }
+  #celebrate-btn:visited {
+    color: white;
+  }
+  #celebrate-btn:focus-visible {
+    outline: 2px solid #ff5483;
+  }
+  #celebrate-btn::-moz-focus-inner {
+    border: 0;
+  }
+  #celebrate-btn:focus-visible::-moz-focus-inner {
+    border: 2px solid #ff5483;
+  }
+  #celebrate-btn:focus-visible::-webkit-focus-ring-color {
+    border: 2px solid #ff5483;
+  }
+  #celebrate-btn::after, #celebrate-btn::before {
+    transition: none;
+  }
+  #celebrate-btn::-webkit-focus-ring-color {
+    box-shadow: none;
+  }
+  #celebrate-btn::-webkit-focus-inner {
+    box-shadow: none;
+  }
+  #celebrate-btn {
+    -webkit-tap-highlight-color: transparent;
+  }
+  #celebrate-btn {
+    touch-action: manipulation;
+  }
+  #celebrate-btn:active {
+    transition: none;
+  }
+  #celebrate-btn[disabled] {
+    cursor: not-allowed;
+  }
+  
+  #celebrate-btn:focus {
+    box-shadow: 0 0 5px 2px #ff5483;
+  }
+  
+  #celebrate-btn:focus-visible {
+    box-shadow: 0 0 5px 2px #ff5483;
+  }
+  #celebrate-btn[aria-disabled="true"] {
+    cursor: default;
+  }
+  #celebrate-btn {
+    user-select: none;
+  }
+  
+  #celebrate-btn {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  #celebrate-btn {
+    line-height: 1;
+  }
+  
+  #celebrate-btn {
+    text-align: center;
+  }
+  
+  #celebrate-btn:not(:disabled):hover {
+    background: linear-gradient(135deg, #ff729a, #ff3b5f);
+  }
+
+  #celebrate-btn:hover:focus-visible {
+    background: linear-gradient(135deg, #ff729a, #ff3b5f);
+  }
+
+  #celebrate-btn:active {
+    background: linear-gradient(135deg, #ff4d74, #e82d5b);
+  }
+
+  #celebrate-btn:focus-visible {
+    outline-offset: 3px;
+  }
+
+  #celebrate-btn::-moz-focus-inner {
+    border: none;
+  }
+
+  #celebrate-btn::before, #celebrate-btn::after {
+    content: "";
+    position: absolute;
+    border-radius: 100%;
+
+    width: 10px;
+    height: 10px;
+
+    z-index: -1;
+    opacity: 0;
+  }
+  
+  #celebrate-btn::before {
+    background: radial-gradient(circle, rgba(255,105,133,0.4) 0%, transparent 70%);
+    top: -5px;
+    right: -5px;
+  }
+  
+  #celebrate-btn::after {
+    background: radial-gradient(circle, rgba(255,105,133,0.2) 0%, transparent 70%);
+    bottom: -5px;
+    left: -5px;
+  }
+
+  #celebrate-btn:focus-visible::before, 
+  #celebrate-btn:focus-visible::after {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  #celebrate-btn {
+    position: relative;
+  }
+  
+  #celebrate-btn {
+    box-sizing: border-box;
+  }
+
+  #celebrate-btn:focus-visible {
+    outline: none;
+  }
+
+  #celebrate-btn {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  #celebrate-btn {
+    will-change: transform;
+  }
+  
+  #celebrate-btn {
+    cursor: pointer;
+  }
+
+  #celebrate-btn {
+    vertical-align: middle;
+  }
+
+  /* GIF styling */
+  #celebrate-gif {
+    display: block;
+    margin: 20px auto 0 auto;
+    max-width: 320px;
+    width: 90%;
+    border-radius: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(50px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    height: auto;
+    overflow: visible;
+  }
+  #celebrate-gif.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  
+  /* Fireworks container */
+  #fireworks-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2147483647;
+    mix-blend-mode: screen;
+  }
+  canvas.fireworks-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Night mode */
+  body.night-mode {
+    background: #0a0a23;
+    color: #eee;
+  }
+  body.night-mode header {
+    background: rgba(10,10,35,0.85);
+    box-shadow: 0 0 20px rgba(255,105,133,0.5);
+  }
+  body.night-mode nav button {
+    background: #ff729a;
+    color: #fff;
+  }
+  body.night-mode nav button:hover {
+    background: #ff3b5f;
+  }
+  body.night-mode .ribbon {
+    background: linear-gradient(90deg, #ff406e, #ff1a45);
+  }
+  body.night-mode .photo-back {
+    background: #2a2a52;
+    color: #ffd1dc;
+  }
+  body.night-mode .memory-content {
+    background: rgba(20,20,58,0.95);
+    color: #ffd1dc;
+  }
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    nav button {
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 0.7rem 0;
+    }
+    .timeline {
+      padding: 1rem;
+    }
+    .memory {
+      width: 100% !important;
+      padding-left: 20px !important;
+    }
+    .memory.left::after, .memory.right::after {
+      left: 10px !important;
+      right: auto !important;
+    }
+    .gallery {
+      grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+      gap: 1rem;
+    }
+    #letters {
+      padding: 1rem;
+    }
+  }
+  #letters .letter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+  }
+  #letters .letter-tabs button {
+    background: linear-gradient(90deg, #ff9aa2, #ff6f91);
+    border: none;
+    border-radius: 24px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(255,111,145,0.15);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  #letters .letter-tabs button.active {
+    background: linear-gradient(90deg, #ff729a, #ff3b5f);
+    box-shadow: 0 4px 14px rgba(255,59,95,0.18);
+  }
+  #letters .letter-pane {
+    display: none;
+    animation: fadeIn 0.5s;
+    background: rgba(255,230,235,0.95);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(255,59,95,0.09);
+    padding: 2rem;
+    color: #444;
+    user-select: text;
+  }
+  #letters .letter-pane.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(16px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<div id="countdown-lock">
+  <h2>Hold on, Rakshu! 🎁</h2>
+  <p>This special page will unlock in:</p>
+  <div id="countdown-timer">Loading...</div>
+</div>
+
+<header>
+  <h1>For Rakshu 💖</h1>
+  <nav>
+    <button onclick="switchTab('welcome')">Welcome</button>
+    <button onclick="switchTab('gallery')">Gallery</button>
+    <button onclick="switchTab('memories')">Memories</button>
+    <button onclick="switchTab('letters')">Letters</button>
+    <div class="ribbon"></div>
+  </nav>
+</header>
+
+<section id="welcome" class="section active">
+  <h2>Welcome to the Celebration</h2>
+  <p>Dear Rakshu, this special page is made for you with love!</p>
+  <button id="celebrate-btn">Celebrate 🎉</button>
+  <img id="celebrate-gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGlnMGlldnFpcWN3eTI3aGNuM3RlYXY1NnZld3k4ODA5a216YzNjYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/og14OQOkLmAQBQkhsR/giphy.gif"/>
+</section>
+
+<section id="gallery" class="section">
+  <div class="gallery">
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo1.jpg" alt="Memory 1"/></div>
+        <div class="photo-back">This was a beautiful day 🌸 — forever in our hearts.</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo2.jpg" alt="Memory 2"/></div>
+        <div class="photo-back">Our amazing adventure 💫 — so much fun!</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo3.jpg" alt="Memory 3"/></div>
+        <div class="photo-back">Laughter and smiles all day long! 🎈</div>
+      </div>
+    </div>
+    <div class="photo-card" onclick="this.classList.toggle('flip')">
+      <div class="photo-inner">
+        <div class="photo-front"><img src="photo4.jpg" alt="Memory 4"/></div>
+        <div class="photo-back">The happiest moments ⭐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="memories" class="section">
+  <h2>Memories Through Time</h2>
+  <div class="timeline">
+    <div class="memory left">
+      <div class="memory-content">
+        <!-- Memory text 1 -->
+        <p>The first moment I met you, everything changed...</p>
+      </div>
+    </div>
+    <div class="memory right">
+      <div class="memory-content">
+        <!-- Memory text 2 -->
+        <p>Remember the rainy afternoon we shared stories...</p>
+      </div>
+    </div>
+    <div class="memory left">
+      <div class="memory-content">
+        <!-- Memory text 3 -->
+        <p>Your birthday night was full of joy and laughter...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="letters" class="section">
+  <h2>Letters</h2>
+  <div class="letter-tabs">
+    <button class="active" data-letter="0">Friend</button>
+    <button data-letter="1">Buddy</button>
+    <button data-letter="2">Pal</button>
+  </div>
+  <div class="letter-pane active">
+    <p>Dear Rakshu,<br/>
+    This letter is filled with love...</p>
+  </div>
+  <div class="letter-pane">
+    <p>Hey Buddy,<br/>
+    Wishing you all the best...</p>
+  </div>
+  <div class="letter-pane">
+    <p>Hello Pal,<br/>
+    Cheers to many more adventures...</p>
+  </div>
+</section>
+
+<div id="fireworks-container"></div>
+
+<script>
+  window.addEventListener('load', () => {
+    const buttons = document.querySelectorAll('nav button');
+    const ribbon = document.querySelector('.ribbon');
+    const sections = document.querySelectorAll('.section');
+    const letterTabs = document.querySelectorAll('.letter-tabs button');
+    const letterPanes = document.querySelectorAll('.letter-pane');
+
+    function moveRibbon(button) {
+      const rect = button.getBoundingClientRect();
+      const navRect = button.parentElement.getBoundingClientRect();
+      ribbon.style.width = rect.width + 'px';
+      ribbon.style.left = (rect.left - navRect.left) + 'px';
+    }
+    window.switchTab = (id) => {
+      sections.forEach(s => s.classList.remove('active'));
+      const selected = document.getElementById(id);
+      if(selected) selected.classList.add('active');
+      const btn = [...buttons].find(b => b.onclick.toString().includes(id));
+      if(btn) moveRibbon(btn);
+    };
+    moveRibbon(buttons[0]);
+
+    letterTabs.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        letterTabs.forEach(b => b.classList.remove('active'));
+        letterPanes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        letterPanes[idx].classList.add('active');
+      });
+    });
+
+    let touchstartX = 0;
+    let touchendX = 0;
+    const letterSection = document.getElementById('letters');
+    letterSection.addEventListener('touchstart', (e) => {
+      touchstartX = e.changedTouches[0].screenX;
+    }, {passive:true});
+    letterSection.addEventListener('touchend', (e) => {
+      touchendX = e.changedTouches[0].screenX;
+      const diff = touchendX - touchstartX;
+      if(Math.abs(diff) < 50) return;
+      let current = [...letterTabs].findIndex(b => b.classList.contains('active'));
+      if(diff < 0) current = (current +1) % letterTabs.length;
+      else current = (current -1 + letterTabs.length) % letterTabs.length;
+      letterTabs[current].click();
+    }, {passive:true});
+
+    const countdownLock = document.getElementById('countdown-lock');
+    const countdownTimer = document.getElementById('countdown-timer');
+    const unlockDate = new Date(2025,7,11,12,20,0);
+
+    function hideOverlay() {
+      countdownLock.style.transition = 'opacity 0.6s ease';
+      countdownLock.style.opacity = 0;
+      setTimeout(() => countdownLock.style.display = 'none', 600);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = unlockDate - now;
+      if(diff <= 0) {
+        countdownTimer.textContent = 'Unlocked!';
+        hideOverlay();
+        clearInterval(countdownInterval);
+        runFireworks();
+        return;
+      }
+      const days = Math.floor(diff/86400000);
+      const hours = Math.floor((diff/3600000)%24);
+      const minutes = Math.floor((diff/60000)%60);
+      const seconds = Math.floor((diff/1000)%60);
+      countdownTimer.textContent = `${days}d ${hours.toString().padStart(2,'0')}h ${minutes.toString().padStart(2,'0')}m ${seconds.toString().padStart(2,'0')}s`;
+    }
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Floating emojis
+    const emojis = ['💖','✨','🌸','⭐'];
+    setInterval(() => {
+      const span = document.createElement('span');
+      span.className = 'floating';
+      span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.fontSize = 16 + Math.random()*24 + 'px';
+      document.body.appendChild(span);
+      setTimeout(()=>span.remove(), 10000);
+    }, 800);
+
+    // Fireworks effect
+    function runFireworks() {
+      const container = document.getElementById('fireworks-container');
+      container.innerHTML = '';
+      const canvas = document.createElement('canvas');
+      canvas.className = 'fireworks-canvas';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      container.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      let sparks = [];
+      let cycles = 0;
+
+      class Spark {
+        constructor(x, y, angle, speed, color) {
+          this.x = x;
+          this.y = y;
+          this.angle = angle;
+          this.speed = speed;
+          this.color = color;
+          this.alpha = 1;
+          this.size = 2 + Math.random()*2;
+          this.decay = 0.015 + Math.random()*0.015;
+        }
+        update() {
+          this.alpha -= this.decay;
+          this.x += Math.cos(this.angle)*this.speed;
+          this.y += Math.sin(this.angle)*this.speed + 0.4;
+          this.speed *= 0.95;
+        }
+        draw() {
+          if(this.alpha<=0) return;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, 2*Math.PI);
+          ctx.fillStyle = `rgba(${this.color.r},${this.color.g},${this.color.b},${this.alpha})`;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = `rgba(${this.color.r},${this.color.g},${this.color.b},${this.alpha})`;
+          ctx.fill();
+        }
+      }
+      function randomColor() {
+        return {
+          r: 150 + Math.floor(Math.random()*105),
+          g: 150 + Math.floor(Math.random()*105),
+          b: 150 + Math.floor(Math.random()*105)
+        };
+      }
+      function createSparks() {
+        for(let n=0; n<3; ++n) {
+          let cx = 100 + Math.random()*(canvas.width-200);
+          let cy = 70 + Math.random()*(canvas.height/2-100);
+          for(let i=0; i<40; ++i) {
+            sparks.push(new Spark(cx, cy, (Math.PI*2/40)*i, 3 + Math.random()*3, randomColor()));
+          }
+        }
+      }
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparks.forEach((spark, index)=> {
+          spark.update();
+          spark.draw();
+          if(spark.alpha <= 0) sparks.splice(index, 1);
+        });
+        if(sparks.length === 0) {
+          cycles++;
+          if(cycles < 2) {
+            setTimeout(createSparks, 300);
+          } else {
+            setTimeout(() => {
+              if(canvas.parentElement) canvas.parentElement.removeChild(canvas);
+            }, 500);
+            return;
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+      createSparks();
+      loop();
+
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }, {once:true});
+    }
+
+    // Celebrate button
+    const celebrateBtn = document.getElementById('celebrate-btn');
+    const celebrateGif = document.getElementById('celebrate-gif');
+    celebrateBtn.addEventListener('click', () => {
+      // Restart the GIF animation for replay
+      const src = celebrateGif.src;
+      celebrateGif.classList.remove('show');
+      celebrateGif.src = '';
+      setTimeout(() => {
+        celebrateGif.src = src;
+        celebrateGif.classList.add('show');
+      }, 50);
+      // Toggle night mode theme and start fireworks
+      document.body.classList.toggle('night-mode');
+      runFireworks();
+    });
+  });
+</script>
+</body>
+</html>
